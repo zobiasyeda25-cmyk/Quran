@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نورِ قرآن</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Amiri',serif;
+    min-height:100vh;
+    direction:rtl;
+    transition:all 0.6s ease;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* MOODS */
+body.sad::before{background-image:url('kaaba-rain.jpg');}
+body.deadend::before{background-image:url('kaaba-rain.jpg');}
+body.lost::before{background-image:url('kaaba-close.jpg');}
+body.against::before{background-image:url('makkah-arch.jpg');}
+body.anxiety::before{background-image:url('madina-night.jpg');}
+body.lostall::before{background-image:url('kaaba-close.jpg');}
+body.grief::before{background-image:url('kaaba-rain.jpg');}
+body.disbelievers::before{background-image:url('makkah-arch.jpg');}
+body.happy::before{background-image:url('madina-day.jpg');}
+
+/* OPENING */
+.opening{
+position:fixed;inset:0;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+color:white;text-align:center;
+}
+
+.enter-btn{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#FFD700,#C9A000);
+font-size:18px;
+cursor:pointer;
+}
+
+/* MOODS */
+.moods{display:none;padding:50px 20px;}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+}
+
+.mood{
+padding:20px;
+border:none;
+border-radius:20px;
+background:rgba(255,255,255,0.2);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.mood:hover{transform:scale(1.05);}
+
+/* VERSE */
+.screen{display:none;padding:20px;}
+
+.box{
+background:rgba(255,255,255,0.95);
+border-radius:20px;
+padding:25px;
+border:2px solid gold;
+animation:fade 0.6s;
+}
+
+.arabic{
+font-size:30px;
+text-align:center;
+margin-bottom:15px;
+line-height:1.8;
+}
+
+.ref{
+text-align:center;
+font-size:14px;
+color:#666;
+margin-bottom:10px;
+}
+
+.text{
+margin:10px 0;
+font-size:18px;
+line-height:1.7;
+}
+
+.dua{
+margin-top:15px;
+background:#e8f5e9;
+padding:15px;
+border-radius:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.btns{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:15px;
+}
+
+.btn{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPEN -->
+<div class="opening" id="open">
+<div>اللَّهُمَّ اهْدِنِي وَثَبِّتْ قَلْبِي</div>
+<button class="enter-btn" onclick="start()">Start</button>
+</div>
+
+<!-- MOODS -->
+<div class="moods" id="moods">
+<div class="grid">
+<button class="mood" data-m="sad">Sad</button>
+<button class="mood" data-m="deadend">No Way</button>
+<button class="mood" data-m="lost">Lost</button>
+<button class="mood" data-m="against">Against Me</button>
+<button class="mood" data-m="anxiety">Anxiety</button>
+<button class="mood" data-m="lostall">Lost All</button>
+<button class="mood" data-m="grief">Grief</button>
+<button class="mood" data-m="disbelievers">Doubt</button>
+<button class="mood" data-m="happy">Happy</button>
+</div>
+</div>
+
+<!-- VERSE -->
+<div class="screen" id="screen">
+<div class="box">
+<div class="arabic" id="a"></div>
+<div class="ref" id="r"></div>
+<div class="text" id="e"></div>
+<div class="text" id="p"></div>
+<div class="dua" id="d"></div>
+</div>
+
+<div class="btns">
+<button class="btn" onclick="back()">Back</button>
+<button class="btn" onclick="show()">New</button>
+</div>
+</div>
+
+<script>
+
+function start(){
+open.style.display="none";
+moods.style.display="block";
+}
+
+const data={
+sad:{
+a:"وَالضُّحَىٰ ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+r:"Surah Ad-Duha (93:1-3)",
+e:"Your Lord has not abandoned you, nor does He hate you.",
+p:"ستا رب تا نه دی پرېښی او نه درباندې غوسه دی.",
+d:"اللَّهُمَّ لَا تَكِلْنِي إِلَى نَفْسِي"
+},
+anxiety:{
+a:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+r:"Surah Ar-Ra'd (13:28)",
+e:"In the remembrance of Allah do hearts find peace.",
+p:"یوازې د الله په یاد کې زړونه سکون مومي.",
+d:"اللَّهُمَّ أَنْزِلِ السَّكِينَةَ فِي قَلْبِي"
+},
+grief:{
+a:"لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",
+r:"Surah At-Tawbah (9:40)",
+e:"Do not grieve. Allah is with us.",
+p:"مه خفه کېږه، الله زموږ سره دی.",
+d:"اللَّهُمَّ ارْبِطْ عَلَى قَلْبِي"
+},
+happy:{
+a:"فَبِذَٰلِكَ فَلْيَفْرَحُوا",
+r:"Surah Yunus (10:58)",
+e:"So in that let them rejoice.",
+p:"نو په همدې دې خوشحاله شي.",
+d:"اللَّهُمَّ اجْعَلْنِي مِنَ الشَّاكِرِينَ"
+}
+};
+
+document.querySelectorAll('.mood').forEach(b=>{
+b.onclick=()=>{
+let m=b.dataset.m;
+body.className=m;
+current=m;
+show();
+};
+});
+
+let current="sad";
+
+function show(){
+let v=data[current];
+a.textContent=v.a;
+r.textContent=v.r;
+e.textContent=v.e;
+p.textContent=v.p;
+d.textContent=v.d;
+
+moods.style.display="none";
+screen.style.display="block";
+}
+
+function back(){
+screen.style.display="none";
+moods.style.display="block";
+}
+
+</script>
+
+</body>
+</html>
